@@ -1,0 +1,245 @@
+/* --- 0. GLOBAL STYLES & FONT SETUP --- */
+
+/* Updated Color Palette: 
+   - Primary/Dark: #1f2937 (Deep Slate Gray)
+   - Accent/Action: #10b981 (Modern Emerald Green)
+   - Background/Light: #f9fafb (Off-White/Very Light Gray)
+   - Text Color: #4b5563 (Dark Gray)
+   - Card Background: #ffffff
+*/
+
+:root {
+    --primary-color: #1f2937;
+    --accent-color: #10b981;
+    --text-dark: #4b5563;
+    --background-light: #f9fafb;
+    --card-background: #ffffff;
+    --shadow-medium: 0 6px 15px rgba(0, 0, 0, 0.08); /* Softer shadow */
+}
+
+/* Using 'Inter' from Google Fonts for a modern, professional look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Apply a clean, modern font and basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; 
+    line-height: 1.65; /* Improved line height for readability */
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    transition: background-color 0.3s;
+}
+
+/* Utility class to center content and limit width */
+.container {
+    width: 90%;
+    max-width: 1100px; /* Slightly tighter max-width for focus */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- 1. HEADER STYLES (Clean and Minimal) --- */
+
+.header {
+    background: var(--card-background);
+    border-bottom: 1px solid #e5e7eb; /* Subtle separator */
+    padding: 15px 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.header h1 {
+    font-weight: 800; /* Extra bold for prominence */
+    font-size: 1.7rem;
+    color: var(--primary-color);
+}
+
+.header nav a {
+    color: var(--text-dark);
+    text-decoration: none;
+    margin-left: 25px; /* Increased spacing */
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.header nav a:hover {
+    color: var(--accent-color);
+}
+
+/* --- 2. HERO SECTION STYLES (High Contrast) --- */
+
+.hero {
+    background: var(--primary-color);
+    color: var(--background-light);
+    padding: 120px 0; /* Increased vertical padding for space */
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 3rem; /* Larger, bolder heading */
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #d1d5db; /* Lighter text for contrast */
+}
+
+.hero .tagline {
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: var(--accent-color); /* Highlighted tagline */
+    margin-bottom: 10px;
+}
+
+
+/* CTA Button Styling */
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--primary-color); /* Darker text on accent */
+    text-decoration: none;
+    padding: 14px 30px; /* More padding */
+    border-radius: 8px; /* Rounded corners */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s, transform 0.2s;
+    border: none;
+}
+
+.cta-button:hover {
+    background-color: #059669; /* Slightly darker emerald */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(16, 185, 129, 0.3); /* Subtle accent shadow */
+}
+
+/* --- 3. MAIN CONTENT (BOXES) STYLES --- */
+
+.main-content {
+    padding: 60px 0; /* Increased top/bottom padding */
+}
+
+.box-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Consistent spacing */
+}
+
+.box {
+    background-color: var(--card-background);
+    padding: 35px; /* Increased padding inside boxes */
+    border-radius: 10px; /* More rounded corners */
+    box-shadow: var(--shadow-medium);
+    border: 1px solid #e5e7eb; /* Subtle border */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-8px); /* More pronounced lift effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Slightly stronger shadow on hover */
+}
+
+.box h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+}
+
+.box p, .box ul {
+    font-size: 0.95rem;
+}
+
+.box ul {
+    list-style-type: none; 
+    padding-left: 0;
+}
+
+.box ul li {
+    margin-bottom: 10px; /* Increased list spacing */
+}
+
+.box .institution {
+    font-style: normal; /* Keep institutional text standard */
+    font-weight: 500;
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* --- 4. FOOTER STYLES --- */
+
+.footer {
+    background-color: var(--primary-color);
+    color: #d1d5db;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+.footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* --- 5. RESPONSIVENESS (Mobile View) --- */
+
+@media (max-width: 768px) {
+    
+    .header .container {
+        flex-direction: column; 
+    }
+
+    .header nav {
+        margin-top: 15px;
+    }
+
+    .header nav a {
+        margin: 0 8px; /* Tighter navigation spacing on mobile */
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero .tagline {
+        font-size: 1.1rem;
+    }
+
+    .box-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .box {
+        padding: 25px;
+    }
+
+    .box:hover {
+        transform: translateY(-4px); /* Less dramatic lift on mobile */
+    }
+}
